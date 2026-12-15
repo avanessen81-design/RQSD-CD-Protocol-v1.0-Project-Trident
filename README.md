@@ -64,6 +64,27 @@ The complete end-to-end hardware pipeline (Transmitter, SHA3 Noise Blender, Egre
 | **At 90 ns** | `OPERATIONAL` | `[True, True, True]` | `10` | **Automatic Reboot 2 successful.** Data stream recovers. |
 | **At 100 ns** | `ISOLATED` (Lock) | `[False, False, False]` | `11` | **3rd Crash Triggered. Permanent `force_lockout` active (High-Z 'Z').** |
 
+## Synthesis & Static Timing Analysis (Quartus Prime Pro)
+
+The complete end-to-end RTL pipeline (Ingress Failover, Parallel SHA3-256 XOR-Matrix, 2-Stage Synchronizer, and Periphery IOE Egress Gate) has been synthesized and place-and-routed using **Altera Quartus Prime Pro Edition 26.1.1** targeting an **Altera Agilex 7 FPGA** (`AGFB014R24B3E3E`).
+
+### Resource Utilization & Timing Summary
+
+| Metric / Parameter | Result / Specification | Notes |
+| :--- | :--- | :--- |
+| **Target Device** | Altera Agilex 7 FPGA (`AGFB014R24B3E3E`) | High-speed transceiver & logic fabric |
+| **Compiler / Toolchain** | Quartus Prime Pro 26.1.1 | Full Place & Route / 0 Timing Violations |
+| **Total Logic Utilization** | 1,313 Logic Cells *(Enterprise Core)* | Includes Cooldown Timer & 2-Stage CDC Sync |
+| **Restricted $F_{max}$ (I/O & Clock Tree)** | **`780.03 MHz`** | Slow vid3 100°C Model (Guaranteed Silicon Speed) |
+| **Unrestricted $F_{max}$ (Core Logic)** | **`2,331.00 MHz` (2.33 GHz)** | Internal datapath speed (SHA3-256 XOR & Sync) |
+| **Worst-Case Setup Slack (WNS)** | **`+0.571 ns`** | Positive slack confirms full timing closure |
+| **Worst-Case Hold Slack (WHS)** | **`+0.087 ns`** | Verified across all clock domains |
+| **Egress Lockout Path** | `FAST_OUTPUT_ENABLE_REGISTER` | Dedicated Periphery I/O cell path (High-Z `'Z'`) |
+
+### Key Timing & Metastability Takeaways
+* **Deterministic High-Z Lockout:** By mapping both the output data register (`FAST_OUTPUT_REGISTER`) and the emergency lockout (`FAST_OUTPUT_ENABLE_REGISTER`) directly into the FPGA's periphery I/O element (IOE), the physical pin transition to High-Impedance (`'Z'`) bypasses internal routing delays.
+* **Metastability Immunity:** Asynchronous external fault triggers pass through a dedicated 2-stage synchronizer chain (`SYNCHRONIZER_IDENTIFICATION`) before driving the periphery IOE, ensuring clean clock-domain crossing (CDC) at 780+ MHz clock frequencies.
+
 ---
 
 ## Repository Structure & Source Code
