@@ -84,9 +84,12 @@ The complete end-to-end RTL pipeline (Ingress Failover, Parallel SHA3-256 XOR-Ma
 ---
 
 ## Repository Structure & Source Code
-The open-source HDL files for the functional baseline of this protocol are available in the root directory:
-* `trident_core_base.vhd` — The primary structural hardware architecture (Transmitter & Reversal Decryption Core).
-* `tb_trident_core_integrated.vhd` — The RTL stress test bench architecture for Questa validation.
+
+The open-source HDL files for the silicon-ready Enterprise core of this protocol are available in the root directory:
+
+* `trident_core_enterprise.vhd` — The silicon-ready Enterprise hardware architecture (Transmitter, SHA3-256 XOR-Matrix, Cooldown Timer, 2-Stage CDC Synchronizer, Periphery IOE Gate, and Reversal Decryption Core — 780.03 MHz validated).
+* `tb_trident_core_integrated.vhd` — The 1400 ns RTL stress test bench architecture for Questa validation (testing transient recovery and permanent lockout).
+
 
 ## Licensing & Intellectual Property
 
