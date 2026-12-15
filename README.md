@@ -43,8 +43,8 @@ graph LR
     C --> G[Reversal Core<br/>Zero-Latency Decryption]
 ```
 
-### Validated RTL Stress Test Waveform
-![Trident Stress Test Waveform](trident_stresstest_waveform.png)
+### Enterprise Cooldown & 2-Stage Sync Stress Test (1400 ns)
+![Trident Enterprise Waveform](trident_enterprise_waveform.png)
 
 ---
 
