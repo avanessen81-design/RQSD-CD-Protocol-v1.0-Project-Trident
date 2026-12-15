@@ -31,6 +31,20 @@ While traditional IT security relies on slower software-based firewalls, Project
 * **Function:** Real-time integrity validation via the SVI procedure (Secure Vault Injection).
 * **Enterprise Intelligent Reboot:** The core features an integrated crash counter. It automatically allows up to 2 system reboots/reconnections to filter out false positives (temporary network drops). On the 3rd consecutive network failure, the system activates a permanent `force_lockout`.
 * **Cyber Defense:** Once the lockout is triggered, the gate forces the physical I/O pins into a High-Impedance state (`ISOLATED / 'Z'`) within less than 1 nanosecond. The system remains permanently sealed until a network administrator manually re-authenticates the core with the Sovereign Seed.
+### Visual Hardware Architecture (Silicium Pipeline)
+
+```mermaid
+graph LR
+    A[Cable A / B / C] --> B[Prong 1: Ingress Failover<br/>0us Switch]
+    B --> C[Prong 2: SHA3-256 XOR Matrix<br/>+ Hardware Entropy]
+    C --> D[Prong 3: 3-Step Crash Filter<br/>+ Cooldown Reset]
+    D --> E[2-Stage Synchronizer<br/>Anti-Metastability]
+    E --> F[Fast IOE Register<br/>High-Z 'Z' Lockout]
+    C --> G[Reversal Core<br/>Zero-Latency Decryption]
+```
+
+### Validated RTL Stress Test Waveform
+![Trident Stress Test Waveform](trident_stresstest_waveform.png)
 
 ---
 
