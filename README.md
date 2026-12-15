@@ -46,7 +46,7 @@ graph LR
 ### Enterprise Cooldown & 2-Stage Sync Stress Test (1400 ns)
 ![Trident Enterprise Waveform](trident_enterprise_waveform.png)
 
-The complete end-to-end hardware pipeline (Transmitter, SHA3 Noise Blender, Egress Gate, and Reversal Decryption Core) has been successfully synthesized using **Altera Quartus Prime Pro Edition 26.1.1** targeting a high-performance **Agilex 7 FPGA** device. The architecture compiles with **zero errors** and utilizes exactly **896 logic cells** in a fully parallel configuration.
+The complete end-to-end hardware pipeline (Transmitter, SHA3 Noise Blender, Egress Gate, and Reversal Decryption Core) has been successfully synthesized using **Altera Quartus Prime Pro Edition 26.1.1** targeting a high-performance **Agilex 7 FPGA** device. The architecture compiles with **zero errors** and utilizes exactly 1,313 Logic Cells (Enterprise Core) in a fully parallel configuration.
 
 ### Hardware Stress Test Timeline Analysis (Enterprise 3-Step Pulsed Lockout):
 
