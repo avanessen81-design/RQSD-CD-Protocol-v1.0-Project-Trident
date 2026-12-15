@@ -67,33 +67,48 @@ begin
         reset <= '1';
         payload_in <= X"54454C454D45545249455F4E4F44455F36475F4C4154454E43595F4441544131"; 
         noise_key  <= X"AFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAFAF"; 
-        wait for 20 ns;	
+        wait for 30 ns;	
         
         reset <= '0';
         wait for 20 ns; 
 
-        -- Handshake op 40 ns
+        -- Sovereign Seed Handshake
         masterkey_seed <= X"A1E2026B"; 
-        wait for 20 ns; 
+        wait for 30 ns; 
 
-        -- CRASH 1 (60 ns tot 70 ns)
+        -- === PHASE 1: TRANSIENT DROPS & COOLDOWN TIMER RESET ===
+        -- Crash 1
         kabel_a_valid <= '0'; kabel_b_valid <= '0'; kabel_c_valid <= '0';
-        wait for 10 ns;
-        -- AUTOMATISCHE REBOOT 1 (70 ns tot 80 ns)
+        wait for 20 ns;
         kabel_a_valid <= '1'; kabel_b_valid <= '1'; kabel_c_valid <= '1';
-        wait for 10 ns;
+        wait for 20 ns;
 
-        -- CRASH 2 (80 ns tot 90 ns)
+        -- Crash 2
         kabel_a_valid <= '0'; kabel_b_valid <= '0'; kabel_c_valid <= '0';
-        wait for 10 ns;
-        -- AUTOMATISCHE REBOOT 2 (90 ns tot 100 ns)
+        wait for 20 ns;
         kabel_a_valid <= '1'; kabel_b_valid <= '1'; kabel_c_valid <= '1';
-        wait for 10 ns;
 
-        -- CRASH 3 (Bij 100 ns) -> Vanaf hier moet de kluis permanent op slot!
+        -- Wait 1050 ns (>100 clock cycles): cooldown_timer resets crash_counter back to 0
+        wait for 1050 ns;
+
+        -- === PHASE 2: SUSTAINED ATTACK (3x Rapid Faults -> Permanent Lockout) ===
+        -- Crash 1
+        kabel_a_valid <= '0'; kabel_b_valid <= '0'; kabel_c_valid <= '0';
+        wait for 20 ns;
+        kabel_a_valid <= '1'; kabel_b_valid <= '1'; kabel_c_valid <= '1';
+        wait for 20 ns;
+
+        -- Crash 2
+        kabel_a_valid <= '0'; kabel_b_valid <= '0'; kabel_c_valid <= '0';
+        wait for 20 ns;
+        kabel_a_valid <= '1'; kabel_b_valid <= '1'; kabel_c_valid <= '1';
+        wait for 20 ns;
+
+        -- Crash 3 -> Triggers permanent force_lockout (High-Z 'Z')
         kabel_a_valid <= '0'; kabel_b_valid <= '0'; kabel_c_valid <= '0';
         
         wait;
     end process;
 
 end Behavioral;
+
