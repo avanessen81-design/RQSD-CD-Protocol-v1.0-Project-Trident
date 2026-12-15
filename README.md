@@ -25,7 +25,7 @@ While traditional IT security relies on slower software-based firewalls, Project
 
 ### PRONG 2: Post-Quantum Computation Core & Reversal Core
 * **Encryption (Transmitter):** Symmetric, ultra-high-speed encryption utilizing a SHA3-256 bitwise XOR matrix running synchronously with the payload length (One-Time Pad method). Injecting hardware-native entropy combined with a non-linear Keccak frequency blending matrix ensures the in-transit ciphertext is mathematically immune to quantum cryptanalysis (**Shor** and **Grover** algorithms fail completely).
-* **Decryption (Reversal Core):** Utilizing the absolute mathematical symmetry of hardware XOR-gates, the legitieme receiver executes a real-time, synchronous inverse matrix operation. This completely neutralizes the injected cryptographic noise block, recovering the original telemetry stream with **zero latency** and **zero data loss (100% lossless decryption)**.
+* **Decryption (Reversal Core):** Utilizing the absolute mathematical symmetry of hardware XOR-gates, the legitimate receiver executes a real-time, synchronous inverse matrix operation. This completely neutralizes the injected cryptographic noise block, recovering the original telemetry stream with **zero latency** and **zero data loss (100% lossless decryption)**.
 
 ### PRONG 3: Asynchronous Egress Gate with Intelligent Lockout (< 1ns Target Switch)
 * **Function:** Real-time integrity validation via the SVI procedure (Secure Vault Injection).
