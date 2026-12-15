@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use or reference this hardware architecture in your research or systems, please cite it as below."
+authors:
+  - family-names: "van Essen"
+    given-names: "Arjan"
+title: "RQSD-CD Protocol v1.0 (Project Trident): Post-Quantum Ultra-Low Latency Cyber Defense Core"
+version: 1.0.0
+date-released: 2026-10-16
+identifiers:
+  - type: other
+    value: "Benelux i-DEPOT 158618"
+    description: "Official IP registration and timestamp"
+keywords:
+  - FPGA
+  - Agilex 7
+  - Post-Quantum Cryptography
+  - VHDL
+  - Hardware Security
+  - Cyber Defense
+license: Apache-2.0
