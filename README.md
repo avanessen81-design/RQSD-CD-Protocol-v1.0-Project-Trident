@@ -93,13 +93,12 @@ The open-source HDL files for the silicon-ready Enterprise core of this protocol
 
 ## Licensing & Intellectual Property
 
-All intellectual property rights, mathematical matrices, and hardware architecture designs regarding Project Trident are officially registered and timestamped under Benelux **i-DEPOT number 158618**.
+All intellectual property rights, mathematical matrices, and hardware architecture designs regarding this project are officially registered and timestamped under Benelux **i-DEPOT number 158618**.
 
-This documentation and prototype concept are published under the terms of the **Apache License 2.0**. You are permitted to review and evaluate this project, provided that full attribution to the original author (**Arjan van Essen**) and the corresponding i-DEPOT registration number are maintained at all times.
+This documentation, code, and prototype concept are published under the terms of the **PolyForm Noncommercial License 1.0.0**. You are permitted to review, evaluate, and test this project strictly for non-commercial purposes, provided that full attribution to the original author (**Arjan van Essen**) and the corresponding i-DEPOT registration number are maintained at all times. Commercial use, production deployment, or integration into profit-driven systems is strictly prohibited without a separate commercial license.
 
 ### B2B Evaluation & Commercial Licensing
+
 The complete, production-ready **VHDL / Verilog IP-Core** (fully optimized for AMD Vivado and Altera Quartus Pro environments) is available for commercial licensing, hardware benchmarking, or implementation within vital infrastructures (Smart Grids, ICS/SCADA, Medical Robotics, Telecom Hubs).
 
 To request access to the secure source code repository or to open an evaluation environment under a non-disclosure agreement (NDA), please contact the developer directly via GitHub or your registered communication channel.
-
-
