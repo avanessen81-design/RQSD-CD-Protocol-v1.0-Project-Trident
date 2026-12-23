@@ -10,6 +10,7 @@ identifiers:
   - type: other
     value: "Benelux i-DEPOT 158618"
     description: "Official IP registration and timestamp"
+url: "https://github.com"
 keywords:
   - FPGA
   - Agilex 7
@@ -17,4 +18,4 @@ keywords:
   - VHDL
   - Hardware Security
   - Cyber Defense
-license: Apache-2.0
+license: PolyForm-Noncommercial-1.0.0
